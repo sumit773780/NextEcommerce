@@ -1,66 +1,95 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { Fragment } from 'react';
+import { useState } from "react";
+import Carousel from "react-bootstrap/Carousel";
+import { Container } from "react-bootstrap";
+import Header from './components/Header';
+import Footer from './components/Footer';
+import TestimonialsCards from './components/TestimonialsCards';
+
 
 export default function Home() {
+  const [index, setIndex] = useState(0);
+  const slides = [
+    {
+      img: "/banner-img.jpg",
+    },
+    {
+      img: "/banner-img2.jpg",
+    },
+    {
+      img: "/banner-img5.jpg",
+    },
+    {
+      img: "/New-NIKE-Pster.jpeg",
+    }
+  ];
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <Fragment>
+      <div>
+        <Header />
+      </div>
+      <Container fluid className="mt-3">
+        <div style={{ position: "relative" }}>
+          <Carousel
+            activeIndex={index}
+            onSelect={(selectedIndex) => setIndex(selectedIndex)}
+            indicators={false}
+            controls={true}
+            interval={3000}
+            pause={false}
+            fade
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            {slides.map((slide, i) => (
+              <Carousel.Item key={i}>
+                <img
+                  className="w-100 rounded-1"
+                  src={slide.img}
+                  style={{
+                    height: "400px",
+                    objectFit: "cover",
+                    filter: "brightness(1.0)",
+                  }}
+                />
+              </Carousel.Item>
+            ))}
+          </Carousel>
+          <div
+            style={{
+              position: "absolute",
+              bottom: "15px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              display: "flex",
+              gap: "10px",
+              background: "rgba(0,0,0,0.3)",
+              padding: "6px 12px",
+              borderRadius: "20px",
+              backdropFilter: "blur(6px)",
+            }}
           >
-            Documentation
-          </a>
+            {slides.map((_, i) => (
+              <span
+                key={i}
+                onClick={() => setIndex(i)}
+                style={{
+                  width: i === index ? "14px" : "10px",
+                  height: "10px",
+                  borderRadius: "50%",
+                  backgroundColor: i === index ? "#000000" : "#685656",
+                  transition: "all 0.3s ease",
+                  cursor: "pointer",
+                }}
+              />
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </Container>
+      <Container>
+        <TestimonialsCards/>
+      </Container>
+      <Footer />
+    </Fragment>
   );
 }
